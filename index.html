@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BIN - Baca Inspirasi Nusantara</title>
+    
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+        body {
+            background-color: #f8fafc;
+            color: #1e293b;
+            line-height: 1.6;
+        }
+        
+        /* Floating Sticky Header Navbar */
+        .header {
+            background: #ffffff;
+            padding: 15px 20px;
+            border-bottom: 3px solid #2563eb;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            display: flex;
+            justify-content: center;
+        }
+
+        .header-content {
+            width: 100%;
+            max-width: 1000px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+        }
+
+        .logo-title-group {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-frame {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4px 10px;
+            background: #ffffff;
+            border: 2px solid #2563eb;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px rgba(37, 99, 235, 0.12);
+            transition: transform 0.2s ease;
+        }
+        .logo-frame:hover {
+            transform: translateY(-2px);
+        }
+        .logo-frame img {
+            height: 75px;
+            width: auto;
+            object-fit: contain;
+            mix-blend-mode: multiply;
+            display: block;
+        }
+
+        .header-text h1 {
+            color: #2563eb;
+            font-size: 22px;
+        }
+        .header-text p {
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        /* Tombol Hamburger Menu Garis 3 (Selalu Muncul Jelas di Header) */
+        .hamburger-btn {
+            display: inline-flex;
+            background: #2563eb;
+            color: #ffffff;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+            transition: all 0.2s ease;
+        }
+        .hamburger-btn:hover {
+            background: #1d4ed8;
+            transform: translateY(-2px);
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 20px auto;
+            padding: 0 15px;
+        }
+
+        .hero-banner {
+            background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+            color: #ffffff;
+            border-radius: 12px;
+            padding: 30px 20px;
+            text-align: center;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.15);
+        }
+        .hero-banner h2 {
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+        .hero-banner p {
+            font-size: 14px;
+            max-width: 650px;
+            margin: 0 auto 15px auto;
+            opacity: 0.95;
+        }
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .stat-item {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 20px;
+            background: #ffffff;
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px solid #e2e8f0;
+            transition: all 0.3s ease;
+        }
+        .top-bar.closed {
+            display: none !important;
+        }
+        .kategori-buttons {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .btn-kat {
+            padding: 8px 14px;
+            background-color: #ffffff;
+            border: 1px solid #cbd5e1;
+            color: #475569;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .btn-kat.active, .btn-kat:hover {
+            background-color: #2563eb;
+            color: #ffffff;
+            border-color: #2563eb;
+        }
+        .search-box input {
+            padding: 8px 15px;
+            width: 240px;
+            border: 1px solid #cbd5e1;
+            border-radius: 20px;
+            outline: none;
+        }
+
+        .grid-artikel {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        .kartu {
+            background-color: #ffffff;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid #e2e8f0;
+            display: flex;
+            flex-direction: column;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .kartu:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.12);
+        }
+        .kartu img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+        .konten-kartu {
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+        .tag {
+            align-self: flex-start;
+            background-color: #dbeafe;
+            color: #1e40af;
+            padding: 3px 8px;
+            border-radius: 10px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+        .kartu h3 {
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+        .kartu p {
+            color: #64748b;
+            font-size: 14px;
+            margin-bottom: 15px;
+            flex: 1;
+        }
+        .btn-baca {
+            background-color: #2563eb;
+            color: white;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            align-self: flex-start;
+        }
+        .btn-baca:hover {
+            background-color: #1d4ed8;
+        }
+
+        .about-section {
+            background-color: #ffffff;
+            border-radius: 10px;
+            padding: 25px 20px;
+            margin-bottom: 30px;
+            border: 1px solid #e2e8f0;
+            text-align: center;
+        }
+        .about-section h3 {
+            color: #2563eb;
+            margin-bottom: 10px;
+        }
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+        .feature-box {
+            background: #f8fafc;
+            padding: 18px;
+            border-radius: 10px;
+            border: 1px solid #cbd5e1;
+            cursor: pointer;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+        .feature-box:hover {
+            background: #ffffff;
+            border-color: #2563eb;
+            transform: translateY(-3px);
+        }
+        .btn-info-link {
+            font-size: 12px;
+            color: #2563eb;
+            font-weight: bold;
+            margin-top: 10px;
+            display: inline-block;
+        }
+
+        /* Pop-up Modal Tempat Membaca Materi (Mode Layar Luas vs Jendela Mengambang) */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 23, 42, 0.75);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+            z-index: 10000;
+        }
+
+        /* Mode Default (Layar Luas Menutup Layar Baca) */
+        .modal-box {
+            background: #ffffff;
+            width: 95%;
+            max-width: 900px;
+            height: 88vh;
+            max-height: 88vh;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            padding: 25px 30px;
+            border-radius: 14px;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+            transition: all 0.3s ease;
+        }
+
+        /* Mode Opsi Jendela Mengambang */
+        .modal-box.mode-mengambang {
+            max-width: 540px;
+            height: 68vh;
+            max-height: 68vh;
+            padding: 20px;
+            border-radius: 16px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.35);
+        }
+
+        .modal-header-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 12px;
+            margin-bottom: 12px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .btn-mode-toggle {
+            background: #e0f2fe;
+            color: #0369a1;
+            border: 1px solid #bae6fd;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .btn-mode-toggle:hover {
+            background: #0284c7;
+            color: #ffffff;
+        }
+
+        .modal-box::-webkit-scrollbar {
+            width: 6px;
+        }
+        .modal-box::-webkit-scrollbar-thumb {
+            background-color: #cbd5e1;
+            border-radius: 4px;
+        }
+        .tutup-modal {
+            font-size: 22px;
+            cursor: pointer;
+            color: #64748b;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f1f5f9;
+            border-radius: 50%;
+        }
+        .modal-box img {
+            width: 100%;
+            height: 220px;
+            max-height: 260px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin: 12px 0 16px 0;
+        }
+        .isi-materi {
+            margin-top: 10px;
+        }
+        .isi-materi h4 {
+            color: #2563eb;
+            font-size: 16px;
+            margin: 16px 0 6px 0;
+            font-weight: bold;
+        }
+        .isi-materi p {
+            font-size: 14px;
+            line-height: 1.7;
+            color: #334155;
+            margin-bottom: 12px;
+        }
+        .isi-materi ul {
+            margin: 6px 0 14px 20px;
+            color: #334155;
+            font-size: 14px;
+        }
+        .isi-materi li {
+            margin-bottom: 4px;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #64748b;
+            font-size: 14px;
+            background-color: #ffffff;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        /* Responsif Tampilan HP */
+        @media (max-width: 768px) {
+            .header {
+                padding: 10px 15px;
+            }
+            .logo-frame img {
+                height: 55px;
+            }
+            .header-text h1 {
+                font-size: 17px;
+            }
+            .header-text p {
+                display: none;
+            }
+            .hamburger-btn {
+                padding: 8px 12px;
+                font-size: 14px;
+            }
+            .top-bar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .kategori-buttons {
+                justify-content: center;
+            }
+            .search-box input {
+                width: 100%;
+            }
+            .modal-box {
+                width: 98%;
+                padding: 18px;
+                height: 90vh;
+            }
+            .modal-box img {
+                height: 170px;
+            }
+        }
+    </style>
+</head>
+<body>
+   
+    <!-- Floating Sticky Header di Atas Halaman -->
+    <div class="header">
+        <div class="header-content">
+            <div class="logo-title-group">
+                <div class="logo-frame">
+                    <img src="logo.jpg" alt="BIN Logo">
+                </div>
+                <div class="header-text">
+                    <h1>BIN - Baca Inspirasi Nusantara</h1>
+                    <p>Portal cerita, edukasi, dan inspirasi anak bangsa</p>
+                </div>
+            </div>
+            <!-- Tombol Hamburger Garis 3 (Selalu Muncul) -->
+            <button class="hamburger-btn" onclick="toggleMenu()">☰ Menu Kategori</button>
+        </div>
+    </div>
+  
+    <div class="container">
+
+        <div class="hero-banner">
+            <h2>Selamat Datang di Portal Inspirasi Nusantara</h2>
+            <p>Temukan ragam artikel pilihan seputar kebudayaan, inovasi teknologi, pendidikan, industri game & esports, hingga keindahan wisata dan kuliner Indonesia.</p>
+            <div class="hero-stats">
+                <span class="stat-item">📚 6 Artikel Lengkap</span>
+                <span class="stat-item">🎯 6 Kategori Pilihan</span>
+                <span class="stat-item">🇮🇩 100% Inspirasi Nusantara</span>
+            </div>
+        </div>
+
+        <div class="top-bar" id="topBar">
+            <div class="kategori-buttons">
+                <button class="btn-kat active" onclick="filterKategori('semua')">Semua</button>
+                <button class="btn-kat" onclick="filterKategori('Budaya')">Budaya</button>
+                <button class="btn-kat" onclick="filterKategori('Teknologi')">Teknologi</button>
+                <button class="btn-kat" onclick="filterKategori('Pendidikan')">Pendidikan</button>
+                <button class="btn-kat" onclick="filterKategori('Game')">Game</button>
+                <button class="btn-kat" onclick="filterKategori('Wisata')">Wisata</button>
+                <button class="btn-kat" onclick="filterKategori('Kuliner')">Kuliner</button>
+            </div>
+            <div class="search-box">
+                <input type="text" id="cariInput" onkeyup="cariArtikel()" placeholder="Cari artikel...">
+            </div>
+        </div>
+         
+        <div class="grid-artikel" id="daftarArtikel">
+            <div class="kartu" data-kategori="Budaya" onclick="bacaArtikel(1)">
+                <img src="budaya.jpg" alt="Budaya Bali">
+                <div class="konten-kartu">
+                    <span class="tag">Budaya</span>
+                    <h3>Keindahan Kebudayaan Bali</h3>
+                    <p>Mengenal kebudayaan Bali yang kaya akan seni tarian, upacara adat, dan keharmonisan alam.</p>
+                    <button class="btn-baca" onclick="bacaArtikel(1); event.stopPropagation();">Baca Artikel</button>
+                </div>
+            </div>
+
+            <div class="kartu" data-kategori="Teknologi" onclick="bacaArtikel(2)">
+                <img src="teknologi.png" alt="Teknologi Pertanian Modern">
+                <div class="konten-kartu">
+                    <span class="tag">Teknologi</span>
+                    <h3>Teknologi Pertanian Modern</h3>
+                    <p>Inovasi petani muda memanfaatkan drone dan sensor IoT untuk pertanian hemat air.</p>
+                    <button class="btn-baca" onclick="bacaArtikel(2); event.stopPropagation();">Baca Artikel</button>
+                </div>
+            </div>
+
+            <div class="kartu" data-kategori="Pendidikan" onclick="bacaArtikel(3)"> 
+                <img src="pendidikan.jpg" alt="Pendidikan Di Indonesia">
+                <div class="konten-kartu">
+                    <span class="tag">Pendidikan</span>
+                    <h3>Pendidikan Di Indonesia</h3>
+                    <p>Metode pembelajaran kreatif di alam terbuka untuk anak-anak pelosok Nusantara.</p>
+                    <button class="btn-baca" onclick="bacaArtikel(3); event.stopPropagation();">Baca Artikel</button>
+                </div>
+            </div>
+
+            <div class="kartu" data-kategori="Game" onclick="bacaArtikel(4)"> 
+                <img src="game.jpg" alt="Industri Game & Esports">
+                <div class="konten-kartu">
+                    <span class="tag">Game</span>
+                    <h3>Industri Game & Esports Indonesia</h3>
+                    <p>Perkembangan pesat game lokal dan tim esports Indonesia di panggung dunia.</p>
+                    <button class="btn-baca" onclick="bacaArtikel(4); event.stopPropagation();">Baca Artikel</button>
+                </div>
+            </div>
+
+            <div class="kartu" data-kategori="Wisata" onclick="bacaArtikel(5)"> 
+                <img src="wisata.jpg" alt="Wisata Alam Nusantara">
+                <div class="konten-kartu">
+                    <span class="tag">Wisata</span>
+                    <h3>Pesona Wisata Alam Nusantara</h3>
+                    <p>Menjelajahi keindahan pantai, pegunungan, dan keanekaragaman hayati Indonesia.</p>
+                    <button class="btn-baca" onclick="bacaArtikel(5); event.stopPropagation();">Baca Artikel</button>
+                </div>
+            </div>
+
+            <div class="kartu" data-kategori="Kuliner" onclick="bacaArtikel(6)"> 
+                <img src="kuliner.jpg" alt="Kuliner Tradisional">
+                <div class="konten-kartu">
+                    <span class="tag">Kuliner</span>
+                    <h3>Kekayaan Kuliner Tradisional</h3>
+                    <p>Mengeksplorasi cita rasa rempah-rempah dalam masakan khas dari Sabang sampai Merauke.</p>
+                    <button class="btn-baca" onclick="bacaArtikel(6); event.stopPropagation();">Baca Artikel</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="about-section">
+            <h3>💡 Mengapa Membaca di BIN?</h3>
+            <p>BIN adalah platform edukasi digital yang membagikan wawasan bermanfaat dan inspirasi Indonesia.</p>
+            <div class="features-grid">
+                <div class="feature-box" onclick="bacaInfo('edukasi')">
+                    <h4>🌟 Wawasan Edukatif</h4>
+                    <p>Artikel pilihan informatif untuk semua kalangan.</p>
+                    <span class="btn-info-link">Klik untuk baca selengkapnya ➔</span>
+                </div>
+                <div class="feature-box" onclick="bacaInfo('nusantara')">
+                    <h4>🇮🇩 Cinta Nusantara</h4>
+                    <p>Mengangkat kebudayaan dan keindahan alam Indonesia.</p>
+                    <span class="btn-info-link">Klik untuk baca selengkapnya ➔</span>
+                </div>
+                <div class="feature-box" onclick="bacaInfo('teknologi')">
+                    <h4>🚀 Teknologi & Masa Depan</h4>
+                    <p>Informasi seputar inovasi digital dan game.</p>
+                    <span class="btn-info-link">Klik untuk baca selengkapnya ➔</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Pop-up Modal Membaca Artikel dengan Tombol Opsi Mode Tampilan -->
+    <div class="modal" id="modalArtikel" onclick="if(event.target === this) tutupModal();">
+        <div class="modal-box" id="modalBox">
+            <div class="modal-header-actions">
+                <button class="btn-mode-toggle" id="btnModeToggle" onclick="toggleModalView()">🗗 Jendela Mengambang</button>
+                <span class="tutup-modal" onclick="tutupModal()">&times;</span>
+            </div>
+            <div id="isiModal"></div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>&copy; 2026 <strong>BIN - Baca Inspirasi Nusantara</strong></p>
+    </div>
+
+    <script>
+        const dataArtikel = {
+            1: {
+                judul: "Keindahan Kebudayaan Bali",
+                kategori: "Budaya",
+                gambar: "budaya.jpg",
+                isi: `
+                    <h4>1. Pesona Warisan Kebudayaan Bali</h4>
+                    <p>Seni dan kebudayaan Bali sangat terkenal hingga ke mancanegara. Bali tidak hanya dikenal karena keindahan pantai dan alamnya, tetapi juga masyarakatnya yang terus memegang teguh adat istiadat dan tradisi leluhur secara turun-temurun.</p>
+                    
+                    <h4>2. Keragaman Seni Tarian Tradisional</h4>
+                    <p>Bali memiliki berbagai jenis tarian sakral dan hiburan. Salah satu yang populer adalah Tari Kecak yang menceritakan kisah Ramayana dengan paduan suara penari pria. Terdapat pula Tari Legong yang anggun dan Tari Barong yang menggambarkan simbol kebaikan.</p>
+                    
+                    <h4>3. Filosofi Tri Hita Karana</h4>
+                    <p>Keharmonisan hidup masyarakat Bali dilandasi oleh ajaran Tri Hita Karana, yaitu:</p>
+                    <ul>
+                        <li><strong>Parahyangan:</strong> Hubungan harmonis antara manusia dengan Tuhan.</li>
+                        <li><strong>Pawongan:</strong> Hubungan harmonis antar sesama manusia.</li>
+                        <li><strong>Palemahan:</strong> Hubungan harmonis antara manusia dengan alam sekitar.</li>
+                    </ul>
+
+                    <h4>4. Upacara Adat dan Keagamaan</h4>
+                    <p>Upacara adat seperti Ngaben (kremasi jenazah) dan Melasti (penyucian diri di pantai) menjadi bukti nyata keteguhan masyarakat Bali merawat kebudayaan bangsa.</p>
+                `
+            },
+            2: {
+                judul: "Teknologi Pertanian Modern",
+                kategori: "Teknologi",
+                gambar: "teknologi.png",
+                isi: `
+                    <h4>1. Era Baru Pertanian Digital (Smart Farming)</h4>
+                    <p>Sektor pertanian di Indonesia kini memasuki era modern dengan memanfaatkan teknologi digital. Langkah inovatif ini membantu petani meningkatkan produktivitas panen sekaligus menjaga kelestarian lingkungan.</p>
+                    
+                    <h4>2. Peran Drone dalam Penyiraman dan Pemupukan</h4>
+                    <p>Penggunaan pesawat tanpa awak (drone) marak digunakan di perkebunan jagung dan padi. Drone dapat menyemprotkan cairan pupuk dan air secara merata, menghemat air hingga 40% dan menghemat waktu pengerjaan lahan secara drastis.</p>
+                    
+                    <h4>3. Sensor Internet of Things (IoT)</h4>
+                    <p>Petani modern memasang sensor IoT di tanah untuk mengukur kelembapan air, tingkat pH tanah, dan suhu lingkungan yang langsung terhubung ke smartphone petani secara cepat dan tepat.</p>
+
+                    <h4>4. Ketahanan Pangan Masa Depan</h4>
+                    <p>Teknologi pertanian modern ini diharapkan menarik minat generasi muda (Petani Milenial) untuk membangun sektor pangan Indonesia menjadi mandiri dan berdaya saing global.</p>
+                `
+            },
+            3: {
+                judul: "Pendidikan Di Indonesia",
+                kategori: "Pendidikan",
+                gambar: "pendidikan.jpg",
+                isi: `
+                    <h4>1. Pentingnya Inovasi Metode Pembelajaran</h4>
+                    <p>Pendidikan merupakan fondasi utama membangun karakter bangsa. Seiring berkembangnya zaman, metode pembelajaran tidak lagi hanya terbatas di dalam ruang kelas konvensional.</p>
+                    
+                    <h4>2. Pembelajaran Berbasis Alam & Praktikum</h4>
+                    <p>Banyak sekolah menerapkan metode belajar di luar ruangan (Outdoor Learning). Siswa diajak berinteraksi langsung dengan alam, melakukan percobaan sains sederhana, dan memecahkan masalah kehidupan sehari-hari secara nyata.</p>
+                    
+                    <h4>3. Membangun Pola Pikir Kritis</h4>
+                    <p>Model pembelajaran modern berfokus pada pengembangan kemampuan berpikir kritis siswa melalui diskusi kelompok, proyek mandiri, dan pemanfaatan teknologi digital secara bijak.</p>
+
+                    <h4>4. Pemerataan Pendidikan Nusantara</h4>
+                    <p>Dengan dukungan teknologi dan dedikasi para tenaga pendidik, anak-anak dari Sabang sampai Merauke diharapkan mendapat kesempatan belajar yang sama demi masa depan bangsa.</p>
+                `
+            },
+            4: {
+                judul: "Industri Game & Esports Indonesia",
+                kategori: "Game",
+                gambar: "game.jpg",
+                isi: `
+                    <h4>1. Perkembangan Pesat Industri Game Modern</h4>
+                    <p>Game saat ini bukan sekadar sarana hiburan mengisi waktu luang, melainkan telah berkembang menjadi industri kreatif bernilai triliunan rupiah dan cabang olahraga digital (Esports).</p>
+                    
+                    <h4>2. Karya Pengembang Game Lokal Indonesia</h4>
+                    <p>Developer game Indonesia membuktikan kemampuannya di kancah internasional. Game lokal seperti DreadOut, Coral Island, dan Troublemaker berhasil memikat jutaan pemain dunia dengan memadukan unsur budaya Nusantara.</p>
+                    
+                    <h4>3. Prestasi Tim Esports Nusantara</h4>
+                    <p>Tim-tim esports profesional Indonesia menorehkan prestasi membanggakan pada turnamen dunia seperti M-Series (Mobile Legends) dan PUBG Mobile Championship dengan strategi bertanding yang tinggi.</p>
+
+                    <h4>4. Peluang Karier Generasi Muda</h4>
+                    <p>Ekosistem game menciptakan banyak profesi baru yang menjanjikan, seperti Pro Player (atlet esports), Game Developer & Designer, serta Content Creator & Streamer.</p>
+                `
+            },
+            5: {
+                judul: "Pesona Wisata Alam Nusantara",
+                kategori: "Wisata",
+                gambar: "wisata.jpg",
+                isi: `
+                    <h4>1. Keindahan Geografis Indonesia</h4>
+                    <p>Sebagai negara kepulauan terbesar di dunia, Indonesia dikaruniai bentang alam yang luar biasa. Mulai dari pantai pasir putih, pegunungan vulkanik, hingga hutan hujan tropis yang kaya keanekaragaman hayati.</p>
+                    
+                    <h4>2. Destinasi Wisata Dikenal Dunia</h4>
+                    <p>Indonesia memiliki objek wisata kelas dunia seperti Raja Ampat dengan terumbu karang bawah laut yang indah, Gunung Bromo dengan lautan pasirnya, serta Danau Toba yang kaya akan kebudayaan Batak.</p>
+                    
+                    <h4>3. Pentingnya Ekowisata (Sustainable Tourism)</h4>
+                    <p>Pariwisata modern berfokus pada konsep ekowisata, yaitu mengedukasi wisatawan menikmati keindahan alam tanpa merusak ekosistem serta menghormati adat istiadat warga lokal.</p>
+
+                    <h4>4. Mendukung Ekonomi Masyarakat</h4>
+                    <p>Sektor pariwisata terbukti menggerakkan perekonomian masyarakat sekitar melalui homestay, usaha kuliner khas, dan kerajinan tangan souvenir tradisional.</p>
+                `
+            },
+            6: {
+                judul: "Kekayaan Kuliner Tradisional",
+                kategori: "Kuliner",
+                gambar: "kuliner.jpg",
+                isi: `
+                    <h4>1. Warisan Cita Rasa Rempah Nusantara</h4>
+                    <p>Kuliner Indonesia terkenal di dunia karena pengolahan bumbu dan rempah-rempahnya yang kaya. Kekayaan tanah air menghasilkan racikan cita rasa masakan yang lezat dan khas.</p>
+                    
+                    <h4>2. Hidangan Ikonik Daerah</h4>
+                    <p>Setiap daerah di Indonesia memiliki hidangan kebanggaan tersendiri:</p>
+                    <ul>
+                        <li><strong>Rendang (Sumatera Barat):</strong> Olahan daging berempah lezat yang mendunia.</li>
+                        <li><strong>Gudeg (Yogyakarta):</strong> Masakan nangka muda bercita rasa manis gurih.</li>
+                        <li><strong>Pempek (Palembang):</strong> Olahan ikan segar dengan kuah cuka manis pedas.</li>
+                        <li><strong>Papeda & Ikan Kuah Kuning (Papua & Maluku):</strong> Makanan pokok sagu berkuah rempah.</li>
+                    </ul>
+                    
+                    <h4>3. Melestarikan Resep Leluhur</h4>
+                    <p>Kelezatan kuliner terletak pada keberanian menggunakan bumbu alami segar seperti kunyit, jahe, serai, dan santan murni. Menjaga warisan kuliner adalah merawat identitas bangsa.</p>
+                `
+            }
+        };
+
+        function toggleMenu() {
+            const topBar = document.getElementById('topBar');
+            if (topBar) {
+                topBar.classList.toggle('closed');
+            }
+        }
+
+        function filterKategori(kat) {
+            const kartuList = document.querySelectorAll('.kartu');
+            kartuList.forEach(kartu => {
+                if (kat === 'semua' || kartu.getAttribute('data-kategori') === kat) {
+                    kartu.style.display = 'flex';
+                } else {
+                    kartu.style.display = 'none';
+                }
+            });
+        }
+
+        function cariArtikel() {
+            const kataKunci = document.getElementById('cariInput').value.toLowerCase();
+            const kartuList = document.querySelectorAll('.kartu');
+            kartuList.forEach(kartu => {
+                const teks = kartu.innerText.toLowerCase();
+                if (teks.includes(kataKunci)) {
+                    kartu.style.display = 'flex';
+                } else {
+                    kartu.style.display = 'none';
+                }
+            });
+        }
+
+        function toggleModalView() {
+            const modalBox = document.getElementById('modalBox');
+            const btnToggle = document.getElementById('btnModeToggle');
+            if (!modalBox) return;
+
+            modalBox.classList.toggle('mode-mengambang');
+            if (modalBox.classList.contains('mode-mengambang')) {
+                btnToggle.innerText = '🗖 Mode Layar Luas';
+            } else {
+                btnToggle.innerText = '🗗 Jendela Mengambang';
+            }
+        }
+
+        function bacaArtikel(id) {
+            const artikel = dataArtikel[id];
+            if (!artikel) return;
+            const isiModal = document.getElementById('isiModal');
+            isiModal.innerHTML = `
+                <span class="tag">${artikel.kategori}</span>
+                <h2 style="margin-top:10px;">${artikel.judul}</h2>
+                <img src="${artikel.gambar}" alt="${artikel.judul}">
+                <div class="isi-materi">${artikel.isi}</div>
+            `;
+            document.getElementById('modalArtikel').style.display = 'flex';
+        }
+
+        function bacaInfo(tipe) {
+            const dataInfo = {
+                edukasi: {
+                    judul: "🌟 Wawasan Edukatif & Pembelajaran",
+                    kategori: "Edukasi BIN",
+                    gambar: "pendidikan.jpg",
+                    isi: `
+                        <h4>1. Materi Pembelajaran Pilihan</h4>
+                        <p>Di BIN (Baca Inspirasi Nusantara), kami menyediakan materi edukasi berkualitas yang mudah dipahami oleh anak-anak, pelajar, hingga masyarakat umum. Setiap artikel dirangkum secara ringkas, informatif, dan relevan dengan perkembangan zaman.</p>
+                        
+                        <h4>2. Poin Utama Platform BIN:</h4>
+                        <ul>
+                            <li><strong>Bahasa Sederhana:</strong> Menggunakan bahasa yang santai dan mudah dicerna oleh siapa saja.</li>
+                            <li><strong>Informasi Terpercaya:</strong> Menyajikan fakta dan pengetahuan bermanfaat.</li>
+                            <li><strong>Mendukung Budaya Literasi:</strong> Mendorong minat baca generasi muda Indonesia untuk terus belajar.</li>
+                        </ul>
+
+                        <div style="margin-top:20px;">
+                            <button class="btn-baca" onclick="filterKategori('Pendidikan'); tutupModal();">Jelajahi Artikel Pendidikan ➔</button>
+                        </div>
+                    `
+                },
+                nusantara: {
+                    judul: "🇮🇩 Cinta Nusantara & Kebudayaan",
+                    kategori: "Budaya & Alam",
+                    gambar: "budaya.jpg",
+                    isi: `
+                        <h4>1. Kebanggaan Terhadap Tanah Air</h4>
+                        <p>Mengangkat kekayaan tradisi, seni budaya, keindahan wisata alam, serta kelezatan kuliner dari Sabang sampai Merauke untuk menginspirasi generasi muda agar bangga dan mencintai warisan Indonesia.</p>
+                        
+                        <h4>2. Fokus Utama Program Cinta Nusantara:</h4>
+                        <ul>
+                            <li><strong>Pelestarian Budaya:</strong> Mengenalkan seni tarian, rumah adat, dan upacara keagamaan daerah.</li>
+                            <li><strong>Pesona Alam Indonesia:</strong> Menjelajahi pantai, pegunungan, dan destinasi wisata favorit dunia.</li>
+                            <li><strong>Kuliner Rempah:</strong> Membagikan kisah kelezatan masakan khas warisan leluhur.</li>
+                        </ul>
+
+                        <div style="margin-top:20px;">
+                            <button class="btn-baca" onclick="filterKategori('Budaya'); tutupModal();">Jelajahi Artikel Budaya ➔</button>
+                        </div>
+                    `
+                },
+                teknologi: {
+                    judul: "🚀 Teknologi & Masa Depan Digital",
+                    kategori: "Inovasi & Game",
+                    gambar: "teknologi.png",
+                    isi: `
+                        <h4>1. Inovasi & Industri Digital</h4>
+                        <p>Menyajikan perkembangan terbaru seputar dunia digital, teknologi pertanian modern, AI, serta industri game & esports karya anak bangsa yang siap bersaing di kancah dunia.</p>
+                        
+                        <h4>2. Pembahasan Utama Teknologi:</h4>
+                        <ul>
+                            <li><strong>Pertanian Modern (Smart Farming):</strong> Pemanfaatan drone dan sensor IoT untuk efisiensi lahan.</li>
+                            <li><strong>Pengembangan Game Lokal:</strong> Apresiasi terhadap developer game dan atlet esports berprestasi.</li>
+                            <li><strong>Keterampilan Abad 21:</strong> Menginspirasi generasi muda untuk menguasai teknologi di era modern.</li>
+                        </ul>
+
+                        <div style="margin-top:20px;">
+                            <button class="btn-baca" onclick="filterKategori('Teknologi'); tutupModal();">Jelajahi Artikel Teknologi ➔</button>
+                        </div>
+                    `
+                }
+            };
+
+            const info = dataInfo[tipe];
+            if (!info) return;
+            const isiModal = document.getElementById('isiModal');
+            isiModal.innerHTML = `
+                <span class="tag">${info.kategori}</span>
+                <h2 style="margin-top:10px;">${info.judul}</h2>
+                <img src="${info.gambar}" alt="${info.judul}">
+                <div class="isi-materi">${info.isi}</div>
+            `;
+            document.getElementById('modalArtikel').style.display = 'flex';
+        }
+
+        function tutupModal() {
+            document.getElementById('modalArtikel').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
